@@ -113,6 +113,35 @@ body{background:repeating-linear-gradient(94deg,#0000 0 23px,#0000001c 23px 25px
 .shop3d{position:absolute;width:7%;height:7%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transform-origin:bottom;transform:translateZ(1px) rotateX(-55deg);pointer-events:none}
 .shop3d i{width:130%;height:7px;background:repeating-linear-gradient(90deg,var(--c) 0 5px,#fff 5px 10px);border-radius:3px 3px 0 0}
 .shop3d b{width:110%;background:#f4e3c1;border:1px solid #6b4a2b;font-size:clamp(11px,3.4vw,17px);line-height:1.2;text-align:center}
+.stage{position:relative}
+.center{position:absolute;left:24%;top:31%;width:52%;height:auto;gap:12px;z-index:3}
+.dice{gap:22px;background:none;border:0;padding:6px}
+.cube{--h:clamp(22px,7vw,32px);transform:rotateX(-22deg) rotateY(-22deg);filter:none}
+.cube::after{content:none}
+.spin>i{position:absolute;inset:1px;background:#e4dcc6;border-radius:6%}
+.spin>i:nth-of-type(1){transform:translateZ(calc(var(--h) - 2px))}
+.spin>i:nth-of-type(2){transform:rotateX(90deg) translateZ(calc(var(--h) - 2px))}
+.spin>i:nth-of-type(3){transform:rotateY(90deg) translateZ(calc(var(--h) - 2px))}
+.spin>i:nth-of-type(4){transform:rotateY(-90deg) translateZ(calc(var(--h) - 2px))}
+.spin>i:nth-of-type(5){transform:rotateX(-90deg) translateZ(calc(var(--h) - 2px))}
+.spin>i:nth-of-type(6){transform:rotateY(180deg) translateZ(calc(var(--h) - 2px))}
+.cube .die{padding:11%;border-radius:16%;background:radial-gradient(circle at 30% 25%,#fff,#f3ecd8 75%,#ddd3b8);box-shadow:none;filter:none}
+.cube .die:nth-of-type(1){transform:translateZ(var(--h))}
+.cube .die:nth-of-type(2){transform:rotateX(90deg) translateZ(var(--h))}
+.cube .die:nth-of-type(3){transform:rotateY(90deg) translateZ(var(--h))}
+.cube .die:nth-of-type(4){transform:rotateY(-90deg) translateZ(var(--h))}
+.cube .die:nth-of-type(5){transform:rotateX(-90deg) translateZ(var(--h))}
+.cube .die:nth-of-type(6){transform:rotateY(180deg) translateZ(var(--h))}
+.spin>.spin>.die:nth-of-type(n){backface-visibility:hidden}
+.die i{width:80%;background:radial-gradient(circle at 35% 35%,#555,#0d0b18 70%);box-shadow:0 1px 0 #fff}
+.die:nth-of-type(1) i{background:radial-gradient(circle at 35% 35%,#ff8a8a,#c21d1d 70%);width:115%}
+.dice{filter:drop-shadow(0 14px 9px #0009)}
+.cube,.cube .spin{transform-style:preserve-3d}
+.sum{background:#0009;border-radius:99px;padding:3px 14px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.rolling .cube{animation:toss .7s ease-in}
+.rolling .spin{animation:none}
+.rolling .cube>.spin{animation:spin .7s cubic-bezier(.25,.6,.35,1)}
+@keyframes toss{0%{transform:translate(-30px,-110px) rotateX(-22deg) rotateY(-22deg)}55%{transform:translate(0,8px) rotateX(-22deg) rotateY(-22deg)}75%{transform:translate(4px,-26px) rotateX(-22deg) rotateY(-22deg)}100%{transform:rotateX(-22deg) rotateY(-22deg)}}
 </style>
 </head>
 <body>
@@ -488,7 +517,7 @@ async function apply(v){
 const SHOW=["","","rotateX(-90deg)","rotateY(-90deg)","rotateY(90deg)","rotateX(90deg)","rotateY(180deg)"];
 const FACE_ORDER=[1,2,3,4,5,6];
 // qirralar tartibi: old=1, tepa=2, o'ng=3, chap=4, past=5, orqa=6
-const cube=n=>`<span class="cube"><span class="spin"><span class="spin" style="transform:${SHOW[n]||"none"}">${FACE_ORDER.map(die).join("")}</span></span></span>`;
+const cube=n=>`<span class="cube"><span class="spin"><i></i><i></i><i></i><i></i><i></i><i></i><span class="spin" style="transform:${SHOW[n]||"none"}">${FACE_ORDER.map(die).join("")}</span></span></span>`;
 function tokensHTML(){
   const g=V.g,at={};
   g.players.forEach((p,k)=>{if(p.out)return;const i=anim&&anim.k===k?anim.pos:p.pos;(at[i]=at[i]||[]).push(k)});
@@ -506,8 +535,9 @@ function boardHTML(){
     const [x,y]=xy(+i),tx=x===0?1.05:x===7?5.95:x+.25,ty=y===0?1.05:y===7?5.75:y+.2;
     return `<div class="shop3d" style="left:${(tx+.5)*12.5-3.5}%;top:${(ty+.5)*12.5-5}%;--c:${g.players[o.p].color}"><i></i><b>${SHOPS[o.shop][1]}</b></div>`}).join("");
   return `<div class="stage"><div class="board"><i class="edge b"></i><i class="edge l"></i><i class="edge r"></i>${cells}${towers}${shops}
+    <div id="toks">${tokensHTML()}</div></div>
     <div class="center"><button class="dice" id="dice" data-act="roll" aria-label="Toshni tashlash">${cube(g.dice[0])}${cube(g.dice[1])}</button>
-    <small><b>${g.round} / ${V.limit}-davra</b></small></div><div id="toks">${tokensHTML()}</div></div></div>`;
+    <div class="sum">${moving?"...":g.dice[0]+" + "+g.dice[1]+" = "+(g.dice[0]+g.dice[1])}</div><small><b>${g.round} / ${V.limit}-davra</b></small></div></div>`;
 }
 function info(i){
   const c=CELLS[i],g=V.g,o=g.own[i],k=V.i;
