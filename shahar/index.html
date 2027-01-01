@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shahar Quruvchilar</title>
+<meta name="claude:search" content="Shahar Quruvchilar: bitta telefonda 2-6 kishi o'ynaydigan o'zbekcha stol o'yini. Toshni tashlab maydon bo'ylab yurasiz, ko'cha sotib olasiz, rangli 3D minoralar qurasiz va ijara yig'asiz. Omad kartalari ham bor.">
+<style>
+:root{--bg:#101a2e;--card:#1b2844;--line:#33456b;--text:#f2f6ff;--mute:#9fb0d0;--accent:#ffc93c;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 8px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:30px;line-height:1.15}
+.sub{color:var(--mute);margin:6px 0 14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.label{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{display:block;width:100%;background:var(--accent);border-color:var(--accent);color:#1a1400;font-weight:700;font-size:17px;min-height:52px;margin-top:8px}
+.ghost{display:block;width:100%;background:transparent;margin-top:8px}
+input{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.chips{display:flex;gap:8px}
+.chips button{flex:1;background:var(--bg)}
+.chips button[aria-pressed=true]{background:var(--accent);color:#1a1400;font-weight:700;border-color:var(--accent)}
+.players{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pl{border:2px solid var(--line);border-radius:10px;padding:4px 6px;background:var(--card);min-width:0;border-top:6px solid var(--c)}
+.pl.now{border-color:var(--accent);border-top-color:var(--c);background:#2a3a62}
+.pl span{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl b{font-variant-numeric:tabular-nums}
+.pl.out{opacity:.35}
+.stage{perspective:1100px;padding:30px 0 0}
+.board{position:relative;width:100%;aspect-ratio:1;transform:rotateX(44deg);transform-style:preserve-3d;transform-origin:50% 55%;background:radial-gradient(circle,#2f8f6a,#1d5f4b 75%);border-radius:10px;box-shadow:0 26px 30px #0009;margin-bottom:-6%}
+.cell{position:absolute;width:12.5%;height:12.5%;min-height:0;padding:0;border:1px solid #9aa6bd;border-radius:3px;background:#fffaf0;color:#1d1930;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(14px,4.4vw,22px);line-height:1}
+.cell small{font-size:clamp(8px,2.2vw,11px);font-weight:700}
+.cell .strip{position:absolute;inset:0 0 auto 0;height:22%;background:var(--d)}
+.cell.owned{background:var(--c);box-shadow:inset 0 0 0 3px #fff}
+.cell.owned small{color:#fff;text-shadow:0 1px 2px #000}
+.cell.sel{outline:3px solid var(--accent);z-index:2}
+.tokens{position:absolute;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;width:12.5%;height:12.5%;pointer-events:none;transform:translateZ(6px);transition:left .14s,top .14s}
+.tok{font-size:clamp(13px,4vw,20px);line-height:1;background:var(--c);border:2px solid #fff;border-radius:50%;width:48%;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 3px 5px #000a}
+.tok.now{animation:bob .8s infinite alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.tower{position:absolute;width:6.4%;height:6.4%;transform-style:preserve-3d;pointer-events:none;animation:rise .6s}
+.tower i{position:absolute;border:1px solid #ffffffb0;background:repeating-linear-gradient(var(--dir),#fff6 0 2px,transparent 2px 7px),var(--c);opacity:.93}
+.tower .top{inset:0;transform:translateZ(var(--h));background:var(--c);filter:brightness(1.35)}
+.tower .f{left:0;bottom:0;width:100%;height:var(--h);transform-origin:bottom;transform:rotateX(-90deg);--dir:0deg}
+.tower .l{left:0;top:0;height:100%;width:var(--h);transform-origin:left;transform:rotateY(-90deg);--dir:90deg;filter:brightness(.7)}
+.tower .r{right:0;top:0;height:100%;width:var(--h);transform-origin:right;transform:rotateY(90deg);--dir:90deg;filter:brightness(.8)}
+@keyframes rise{from{transform:scale3d(1,1,.05)}}
+.center{position:absolute;left:28%;top:32%;width:44%;height:36%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.dice{display:flex;gap:10px;background:none;border:0;padding:4px;transform:translateZ(8px)}
+.die{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:clamp(38px,12vw,56px);aspect-ratio:1;padding:6px;background:#fffaf0;border-radius:11px;box-shadow:0 5px 0 #cfc6ad,0 9px 12px #0008}
+.die i{width:75%;aspect-ratio:1;border-radius:50%;place-self:center;background:#1d1930}
+.rolling .die{animation:tumble .7s ease-in-out}
+@keyframes tumble{40%{transform:translateY(-16px) rotate(180deg)}100%{transform:rotate(360deg)}}
+.panel{min-height:132px}
+.panel h2{font-size:18px;line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.log{color:var(--mute);font-size:13px}
+.omad{background:#fffaf0;color:#1d1930;border:6px solid #8b5cf6;border-radius:16px;padding:14px;text-align:center;font-size:18px;font-weight:700;animation:flipin .6s}
+.omad span{display:block;font-size:48px}
+@keyframes flipin{from{transform:rotateY(-100deg);opacity:0}}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700}
+details summary{cursor:pointer;min-height:30px}
+li{margin:5px 0 0 18px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const COLORS=["#e23d4a","#2f7cf0","#17a25a","#9b4ddb","#ee8a12","#d6409f"];
+const PIECES=["🐫","🚲","🐢","🦅","🚀","🐎"];
+// [nom, rang, [ko'chalar], boshlang'ich narx]
+const DISTRICTS=[
+ ["Eski shahar","#a0663b",[["Kulollar","🏺"],["Misgarlar","🔨"],["Zargarlar","💍"]],60],
+ ["Bog'lar","#37b6d6",[["Anorzor","🍎"],["Olchazor","🍒"],["Uzumzor","🍇"]],100],
+ ["Bozor","#e8589a",[["Gilam rastasi","🧶"],["Ziravorlar","🌶️"],["Non bozori","🍞"]],140],
+ ["Ilm","#f29a1f",[["Kutubxona","📚"],["Rasadxona","🔭"],["Universitet","🎓"]],200],
+ ["Daryo bo'yi","#3fae52",[["Sohil","⛵"],["Ko'prik","🌉"],["Favvora","⛲"]],260],
+ ["Markaz","#5b4be0",[["Teleminora","📡"],["Bank ko'chasi","🏦"],["Yulduz maydoni","⭐"]],320]
+];
+const C=(type,name,icon,extra)=>({type,name,icon,...extra});
+const P=(d,i)=>{const x=DISTRICTS[d];return C("street",x[2][i][0],x[2][i][1],{d,price:x[3]+i*10})};
+const OMAD=C("card","Omad kartasi","🎁"), TAX=(n,v)=>C("tax",n,"🧾",{v});
+const CELLS=[
+ C("start","Boshlanish","🏁"), P(0,0),P(0,1),OMAD,P(0,2),P(1,0),P(1,1),
+ C("rest","Choyxona","🍵"), P(1,2),TAX("Yo'l solig'i",100),P(2,0),P(2,1),OMAD,P(2,2),
+ C("bonus","Yarmarka","🎪"), P(3,0),P(3,1),OMAD,P(3,2),P(4,0),P(4,1),
+ C("jam","Tirbandlik","🚧"), P(4,2),OMAD,P(5,0),P(5,1),TAX("Hashamat solig'i",150),P(5,2)
+];
+// [belgi, matn, pul, boshqa]
+const CARDS=[
+ ["💰","Eski chopon cho'ntagidan pul chiqdi",100],["🎂","Tug'ilgan kuningiz: har kimdan 50 oling",0,"gift"],
+ ["🚕","Taksida hamyon qoldi",-80],["🏆","Palov tanlovida yutdingiz",150],
+ ["🔧","Quvur yorildi: har bir qavat uchun 40 to'lang",0,"repair"],["🏃","Boshlanishga yuguring va 200 oling",0,"start"],
+ ["🌧️","Tom oqdi, ta'mirlatdingiz",-60],["📈","Do'koningizdan foyda keldi",120],
+ ["💒","To'yga to'yona berdingiz",-100],["🚧","Yo'l yopiq: bir navbat o'tkazasiz",0,"skip"],
+ ["👟","3 katak oldinga yuring",0,"move"],["🎁","Qo'shnidan sovg'a",60]
+];
+const FLOOR_RENT=[1,3,6,10,16], MAXF=4, KEY="shahar-v1";
+const HEIGHT=[0,20,38,57,80];
+const fresh=()=>({screen:"setup",names:["1-quruvchi","2-quruvchi"],limit:20,g:null});
+let S=fresh(), anim=null, faces=null, busy=false, audio=null, sel=null;
+const app=document.getElementById("app");
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd=n=>Math.floor(Math.random()*n);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function beep(f,d){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
+
+// ---- qoidalar ----
+const me=()=>S.g.players[S.g.turn];
+const label=p=>`${p.piece} ${p.name}`;
+const own=i=>S.g.own[i];
+const fullSet=(d,who)=>CELLS.every((c,i)=>c.d!==d||own(i)?.p===who);
+const rent=i=>{const c=CELLS[i],o=own(i);let r=Math.round(c.price*.15)*FLOOR_RENT[o.f];if(!o.f&&fullSet(c.d,o.p))r*=2;return r};
+const buildCost=i=>Math.round(CELLS[i].price/2);
+const worth=k=>S.g.players[k].money+Object.entries(S.g.own).reduce((s,[i,o])=>o.p===k?s+CELLS[i].price+o.f*buildCost(i):s,0);
+const alive=()=>S.g.players.filter(p=>!p.out);
+const say=t=>{S.g.log.unshift(t);S.g.log.length=Math.min(S.g.log.length,6)};
+
+function newGame(){
+  const seen={};
+  S.names=S.names.map((n,i)=>n.trim()||`${i+1}-quruvchi`).map(n=>{seen[n]=(seen[n]||0)+1;return seen[n]>1?`${n} ${seen[n]}`:n});
+  S.g={players:S.names.map((name,i)=>({name,piece:PIECES[i],color:COLORS[i],money:1500,pos:0,skip:false,out:false})),own:{},turn:0,round:1,phase:"roll",dice:[3,4],double:false,card:null,msg:"",log:[],winner:null};
+  sel=null;S.screen="game";save();render();
+}
+
+// pul to'lash: yetmasa qavat va ko'chalar yarim narxda sotiladi
+function pay(k,amount,to){
+  const p=S.g.players[k];
+  const mine=()=>Object.keys(S.g.own).filter(i=>own(i).p===k).sort((a,b)=>CELLS[a].price-CELLS[b].price);
+  while(p.money<amount){
+    const withF=mine().find(i=>own(i).f>0);
+    if(withF){own(withF).f--;p.money+=Math.round(buildCost(withF)/2);say(`${label(p)} qavat sotdi`);continue}
+    const any=mine()[0]; if(any===undefined) break;
+    delete S.g.own[any];p.money+=Math.round(CELLS[any].price/2);say(`${label(p)} ${CELLS[any].name}ni sotdi`);
+  }
+  const paid=Math.min(p.money,amount);
+  p.money-=paid; if(to!==undefined) S.g.players[to].money+=paid;
+  if(paid<amount){p.out=true;mine().forEach(i=>delete S.g.own[i]);say(`${label(p)} kasodga uchradi`)}
+}
+
+function land(){
+  const g=S.g,k=g.turn,p=me(),i=p.pos,c=CELLS[i];
+  g.phase="done";
+  if(c.type==="street"){
+    const o=own(i);
+    if(!o){g.phase="buy";g.msg=`${c.icon} ${c.name} sotuvda: ${c.price} tanga`}
+    else if(o.p===k){g.msg=`${c.icon} ${c.name} o'zingizniki.`;if(o.f<MAXF)g.phase="build"}
+    else{const r=rent(i),to=g.players[o.p];g.msg=`${to.name}ga ${r} tanga ijara to'ladingiz.`;pay(k,r,o.p);say(`${label(p)} → ${label(to)}: ${r} tanga`)}
+  }else if(c.type==="tax"){g.msg=`${c.name}: ${c.v} tanga to'ladingiz.`;pay(k,c.v)}
+  else if(c.type==="card"){drawCard()}
+  else if(c.type==="bonus"){p.money+=100;g.msg="Yarmarkada 100 tanga ishladingiz."}
+  else if(c.type==="jam"){p.skip=true;g.double=false;g.msg="Tirbandlik! Keyingi navbatni o'tkazasiz."}
+  else if(c.type==="rest"){g.msg="Choyxonada dam oling."}
+  else g.msg="Boshlanish maydoni.";
+}
+function drawCard(){
+  const g=S.g,k=g.turn,p=me(),n=rnd(CARDS.length),[icon,text,money,kind]=CARDS[n];
+  g.card=n;g.msg="";
+  if(money>0)p.money+=money; else if(money<0)pay(k,-money);
+  if(kind==="gift")g.players.forEach((q,j)=>{if(j!==k&&!q.out)pay(j,50,k)});
+  if(kind==="repair"){const f=Object.values(g.own).reduce((s,o)=>o.p===k?s+o.f:s,0);pay(k,f*40)}
+  if(kind==="start"){p.pos=0;p.money+=200}
+  if(kind==="skip"){p.skip=true;g.double=false}
+  if(kind==="move"){const to=p.pos+3;if(to>=CELLS.length)p.money+=200;p.pos=to%CELLS.length;land();g.card=n}
+  say(`${label(p)}: ${text}`);
+}
+
+async function roll(){
+  const g=S.g,p=me(); if(busy||g.phase!=="roll") return; busy=true; sel=null; g.card=null;
+  const d=[rnd(6)+1,rnd(6)+1];
+  faces=d; const el=document.getElementById("dice"); el.classList.add("rolling");
+  for(let t=0;t<6;t++){el.innerHTML=die(rnd(6)+1)+die(rnd(6)+1);beep(200+rnd(200),.04);await wait(110)}
+  el.innerHTML=die(d[0])+die(d[1]);await wait(250);
+  const steps=d[0]+d[1];
+  for(let s=1;s<=steps;s++){anim=(p.pos+s)%CELLS.length;placeTokens();beep(420+s*20,.05);await wait(150)}
+  anim=null;faces=null;
+  if(p.pos+steps>=CELLS.length){p.money+=200;say(`${label(p)} aylanib chiqdi: +200 tanga`)}
+  p.pos=(p.pos+steps)%CELLS.length;g.dice=d;g.double=d[0]===d[1];
+  land();busy=false;check();save();render();
+}
+function check(){
+  const g=S.g;
+  if(alive().length<=1) end();
+}
+function end(){
+  const g=S.g;
+  g.winner=g.players.map((p,k)=>k).filter(k=>!g.players[k].out).sort((a,b)=>worth(b)-worth(a))[0];
+  g.phase="over";
+}
+function nextTurn(){
+  const g=S.g; sel=null; g.card=null; g.msg="";
+  if(g.double&&!me().out&&!me().skip){g.double=false;g.phase="roll";g.msg="Juft tushdi, yana bir marta!";return}
+  g.double=false;
+  for(;;){
+    g.turn=(g.turn+1)%g.players.length;
+    if(g.turn===0){g.round++;if(S.limit&&g.round>S.limit){g.round=S.limit;return end()}}
+    const p=me(); if(p.out) continue;
+    if(p.skip){p.skip=false;say(`${label(p)} navbatini o'tkazdi`);continue}
+    break;
+  }
+  g.phase="roll";
+}
+function buy(){const g=S.g,p=me(),c=CELLS[p.pos];if(g.phase!=="buy"||p.money<c.price)return;p.money-=c.price;g.own[p.pos]={p:g.turn,f:0};say(`${label(p)} ${c.name}ni oldi`);g.phase="done";g.msg=`${c.icon} ${c.name} endi sizniki!`;beep(880,.2)}
+function build(i){const g=S.g,p=me(),o=own(i);if(!o||o.p!==g.turn||o.f>=MAXF||p.money<buildCost(i))return;p.money-=buildCost(i);o.f++;say(`${label(p)} ${CELLS[i].name}da ${o.f}-qavat qurdi`);if(g.phase==="build")g.phase="done";g.msg=o.f===MAXF?"Osmono'par bino tayyor! 🏙️":`${o.f}-qavat qurildi.`;beep(660,.25)}
+
+// ---- chizish ----
+const xy=i=>i<=7?[i,0]:i<=14?[7,i-7]:i<=21?[21-i,7]:[0,28-i];
+const DOTS=[[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const die=n=>`<span class="die">${[...Array(9)].map((_,k)=>DOTS[n-1].includes(k)?"<i></i>":"<b></b>").join("")}</span>`;
+function tokensHTML(){
+  const g=S.g,at={};
+  g.players.forEach((p,k)=>{if(p.out)return;const i=k===g.turn&&anim!==null?anim:p.pos;(at[i]=at[i]||[]).push(k)});
+  return Object.entries(at).map(([i,list])=>{const [x,y]=xy(+i);return `<div class="tokens" style="left:${x*12.5}%;top:${y*12.5}%">${list.map(k=>`<span class="tok ${k===g.turn?"now":""}" style="--c:${g.players[k].color}">${g.players[k].piece}</span>`).join("")}</div>`}).join("");
+}
+function placeTokens(){document.getElementById("toks").innerHTML=tokensHTML()}
+function boardHTML(){
+  const g=S.g;
+  const cells=CELLS.map((c,i)=>{const [x,y]=xy(i),o=own(i);
+    const color=o?g.players[o.p].color:"";
+    return `<button class="cell ${o?"owned":""} ${sel===i?"sel":""}" data-act="cell" data-val="${i}" aria-label="${esc(c.name)}" style="left:${x*12.5}%;top:${y*12.5}%;${color?"--c:"+color+";":""}">${c.type==="street"?`<span class="strip" style="--d:${DISTRICTS[c.d][1]}"></span>`:""}<span>${c.icon}</span>${c.price?`<small>${o?rent(i):c.price}</small>`:""}</button>`}).join("");
+  const towers=Object.entries(g.own).filter(([,o])=>o.f).map(([i,o])=>{
+    let [x,y]=xy(+i); const tx=x===0?.72:x===7?6.28:x, ty=y===0?.72:y===7?6.28:y;
+    return `<div class="tower" style="left:${(tx+.5)*12.5-3.2}%;top:${(ty+.5)*12.5-3.2}%;--h:${HEIGHT[o.f]}px;--c:${g.players[o.p].color}"><i class="l"></i><i class="r"></i><i class="f"></i><i class="top"></i></div>`}).join("");
+  return `<div class="stage"><div class="board">${cells}${towers}
+    <div class="center"><button class="dice" id="dice" data-act="roll" aria-label="Toshni tashlash">${die(g.dice[0])}${die(g.dice[1])}</button>
+    <small><b>${g.round}${S.limit?" / "+S.limit:""}-davra</b></small></div><div id="toks">${tokensHTML()}</div></div></div>`;
+}
+function info(i){
+  const c=CELLS[i],o=own(i),g=S.g;
+  if(c.type!=="street") return `<h2>${c.icon} ${esc(c.name)}</h2><p class="sub">${{start:"O'tganda 200 tanga olasiz.",rest:"Xavfsiz joy.",bonus:"100 tanga olasiz.",jam:"Keyingi navbat o'tkaziladi.",card:"Tasodifiy omad yoki omadsizlik.",tax:c.v+" tanga to'lanadi."}[c.type]}</p><button class="ghost" data-act="close">Yopish</button>`;
+  const base=Math.round(c.price*.15);
+  const canBuild=o&&o.p===g.turn&&o.f<MAXF&&fullSet(c.d,g.turn)&&(g.phase==="roll"||g.phase==="done");
+  return `<h2>${c.icon} ${esc(c.name)} · ${esc(DISTRICTS[c.d][0])}</h2>
+  <p class="sub">Narxi ${c.price} · qavat ${buildCost(i)} tanga<br>Ijara: ${FLOOR_RENT.map(m=>base*m).join(" / ")} (0–4 qavat)<br>${o?"Egasi: "+esc(label(g.players[o.p]))+", "+o.f+" qavat":"Egasi yo'q"}</p>
+  ${canBuild?`<button class="primary" data-act="buildsel" ${me().money<buildCost(i)?"disabled":""}>Qavat qurish (${buildCost(i)} tanga)</button>`:""}
+  <button class="ghost" data-act="close">Yopish</button>`;
+}
+function panel(){
+  const g=S.g,p=me();
+  if(sel!==null) return info(sel);
+  const card=g.card!==null?`<div class="omad"><span>${CARDS[g.card][0]}</span>${esc(CARDS[g.card][1])}${CARDS[g.card][2]?`<br>${CARDS[g.card][2]>0?"+":""}${CARDS[g.card][2]} tanga`:""}</div>`:"";
+  const msg=g.msg?`<p class="sub">${esc(g.msg)}</p>`:"";
+  const next=`<button class="primary" data-act="next">${g.double&&!p.out&&!p.skip?"Yana tashlash":"Navbatni o'tkazish"}</button>`;
+  if(g.phase==="roll") return `<h2>${esc(label(p))}, navbat sizniki</h2>${msg}<button class="primary" data-act="roll">🎲 Toshni tashlash</button>`;
+  if(g.phase==="buy"){const c=CELLS[p.pos];return `${card}<h2>${esc(g.msg)}</h2><div class="two"><button class="primary" data-act="buy" ${p.money<c.price?"disabled":""}>Sotib olish</button><button class="primary" style="background:var(--line);border-color:var(--line);color:var(--text)" data-act="pass">O'tkazib yuborish</button></div>${p.money<c.price?`<p class="sub">Pulingiz yetmaydi.</p>`:""}`}
+  if(g.phase==="build") return `${card}<h2>${esc(g.msg)}</h2><div class="two"><button class="primary" data-act="build" ${p.money<buildCost(p.pos)?"disabled":""}>Qurish (${buildCost(p.pos)})</button><button class="primary" style="background:var(--line);border-color:var(--line);color:var(--text)" data-act="pass">Hozir emas</button></div>`;
+  return `${card}${msg}${next}`;
+}
+
+const VIEWS={
+setup(){
+  return `<h1>🏙️ Shahar Quruvchilar</h1><p class="sub">Bitta telefonda 2–6 kishi. Ko'cha oling, minora quring, eng boy quruvchi bo'ling.</p>
+  <div class="box"><span class="label">Quruvchilar (${S.names.length})</span>${S.names.map((n,i)=>`<div class="row"><span style="font-size:24px">${PIECES[i]}</span><input maxlength="14" data-name="${i}" value="${esc(n)}" aria-label="${i+1}-o'yinchi ismi"><button data-act="del" data-val="${i}" aria-label="O'chirish" ${S.names.length<=2?"disabled":""}>✕</button></div>`).join("")}
+  <button class="ghost" data-act="add" ${S.names.length>=6?"disabled":""}>+ Quruvchi qo'shish</button></div>
+  <div class="box"><span class="label">O'yin uzunligi</span><div class="chips">${[[10,"Qisqa · 10 davra"],[20,"O'rta · 20"],[40,"Uzun · 40"]].map(([v,t])=>`<button data-act="limit" data-val="${v}" aria-pressed="${S.limit===v}">${t}</button>`).join("")}</div></div>
+  <div class="box"><details><summary>Qoidalar</summary><ul>
+  <li>Har kimda 1500 tanga. Ikki toshni tashlab yurasiz.</li><li>Bo'sh ko'chani sotib olishingiz mumkin.</li>
+  <li>Birovning ko'chasiga tushsangiz, ijara to'laysiz.</li><li>O'z ko'changizga tushsangiz, qavat qurasiz (ko'pi bilan 4).</li>
+  <li>Bir rangdagi 3 ko'cha sizniki bo'lsa, navbatingizda ko'chani bosib istalgan payt qurasiz.</li>
+  <li>Juft tosh tushsa, yana tashlaysiz. Boshlanishdan o'tsangiz +200.</li>
+  <li>Pul yetmasa, mulk yarim narxda sotiladi. Hech narsa qolmasa, o'yindan chiqasiz.</li></ul></details></div>
+  <button class="primary" data-act="new">O'yinni boshlash</button>
+  ${S.g&&S.g.phase!=="over"?`<button class="ghost" data-act="resume">Boshlangan o'yinga qaytish</button>`:""}`;
+},
+game(){
+  const g=S.g;
+  const players=`<div class="players">${g.players.map((p,k)=>`<div class="pl ${k===g.turn?"now":""} ${p.out?"out":""}" style="--c:${p.color}"><span>${p.piece} ${esc(p.name)}</span><b>${p.money} tanga</b></div>`).join("")}</div>`;
+  if(g.phase==="over"){
+    const table=g.players.map((p,k)=>[p,p.out?0:worth(k)]).sort((a,b)=>b[1]-a[1]);
+    return `<h1>🏆 ${esc(label(g.players[g.winner]))} g'olib!</h1>${boardHTML()}<div class="box"><span class="label">Jami boylik (pul + mulk)</span><table>${table.map(([p,w])=>`<tr><td>${esc(label(p))}</td><td>${w} tanga</td></tr>`).join("")}</table></div><button class="primary" data-act="new">Yangi o'yin</button><button class="ghost" data-act="menu">Bosh menyu</button>`;
+  }
+  return `${players}${boardHTML()}<div class="box panel" aria-live="polite">${panel()}</div>
+  <div class="box log">${g.log.length?g.log.map(t=>`<div>${esc(t)}</div>`).join(""):"Voqealar shu yerda ko'rinadi."}</div>
+  <button class="ghost" data-act="menu">Bosh menyu (o'yin saqlanadi)</button>`;
+}
+};
+function render(){app.innerHTML=VIEWS[S.screen]()}
+
+app.addEventListener("input",e=>{const i=e.target.dataset.name;if(i!==undefined){S.names[+i]=e.target.value;save()}});
+app.addEventListener("focusin",e=>{if(e.target.dataset.name!==undefined&&/^\d-quruvchi$/.test(e.target.value))e.target.select()});
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b||b.disabled||busy)return;
+  const v=+b.dataset.val,done=()=>{save();render()};
+  switch(b.dataset.act){
+    case "add":{let n=S.names.length+1;while(S.names.includes(`${n}-quruvchi`))n++;S.names.push(`${n}-quruvchi`);done();break}
+    case "del":S.names.splice(v,1);done();break;
+    case "limit":S.limit=v;done();break;
+    case "new":newGame();window.scrollTo(0,0);break;
+    case "resume":S.screen="game";done();break;
+    case "menu":S.screen="setup";done();window.scrollTo(0,0);break;
+    case "roll":roll();break;
+    case "buy":buy();done();break;
+    case "build":build(me().pos);done();break;
+    case "buildsel":build(sel);sel=null;done();break;
+    case "pass":S.g.phase="done";S.g.msg="";done();break;
+    case "next":nextTurn();done();break;
+    case "cell":sel=v;render();break;
+    case "close":sel=null;render();break;
+  }
+});
+function start(hot){
+  let data=hot&&hot.S;
+  if(!data){try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+  if(data&&VIEWS[data.screen]&&Array.isArray(data.names))S={...fresh(),...data};
+  if(!S.g)S.screen="setup";
+  render();
+}
+window.claude?.hot?.snapshot(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ayg'oqchi kim?</title>
+<meta name="claude:search" content="Ayg'oqchi kim? bitta telefonda 3-12 kishi o'ynaydigan o'zbekcha davra o'yini. Hamma maxfiy so'zni ko'radi, ayg'oqchi ko'rmaydi; savol-javob qilib uni ovoz bilan topasiz. Bosib tursa ag'dariladigan rasmli kartalar, taymer va ochkolar jadvali bor.">
+<style>
+:root{--bg:#14121f;--card:#221f33;--line:#363150;--text:#f4f1ff;--mute:#a9a3c4;--accent:#ffc93c;--ink:#1a1400;--red:#ff6b6b;--green:#52d98a;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;min-height:100dvh}
+main{max-width:460px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:22px;margin-bottom:6px}
+.sub{color:var(--mute);margin:6px 0 18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.label{font-size:13px;color:var(--mute);margin-bottom:8px;display:block}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;min-height:44px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.primary{display:block;width:100%;background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:700;font-size:18px;min-height:56px;margin-top:10px}
+.ghost{display:block;width:100%;background:transparent;margin-top:10px}
+input[type=text]{width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--bg);flex:1 1 auto}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+.deal{perspective:1200px;display:flex;justify-content:center;margin:4px 0 6px}
+.secret{position:relative;width:min(270px,78vw);aspect-ratio:5/7;padding:0;border:0;background:none;border-radius:22px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;animation:dealin .45s cubic-bezier(.2,.9,.3,1.25)}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .4s cubic-bezier(.3,.7,.3,1.2)}
+.secret.open .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;box-shadow:0 16px 34px #0009}
+.back{background:repeating-linear-gradient(45deg,#6d4df2 0 14px,#5a3bd8 14px 28px);border:8px solid #f4f1ff}
+.back .seal{width:132px;height:132px;border-radius:50%;background:var(--bg);display:grid;place-items:center;border:4px solid var(--accent)}
+.back .hold{background:var(--bg);border-radius:99px;padding:8px 16px;font-weight:700}
+.front{transform:rotateY(180deg);background:#fffaf0;color:#1d1930;border:8px solid var(--accent)}
+.front .label{color:#6b6486;margin:0}
+.art{font-size:96px;line-height:1.15}
+.corner{position:absolute;top:10px;left:12px;font-size:22px}
+.corner.br{top:auto;left:auto;bottom:10px;right:12px;transform:rotate(180deg)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cards button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:3/4;padding:8px 4px;background:#fffaf0;color:#1d1930;border:4px solid #fffaf0;border-radius:14px;box-shadow:0 6px 14px #0007;font-weight:700;font-size:14px;line-height:1.2;overflow-wrap:anywhere;min-width:0;animation:dealin .4s backwards;transition:transform .12s}
+.cards button:active{transform:scale(.95)}
+.cards button span{font-size:42px;line-height:1.1}
+.cards button[aria-pressed=true]{border-color:var(--accent);background:var(--accent)}
+.cards button[aria-pressed=false]{background:var(--bg);border-color:var(--line);color:var(--mute);box-shadow:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.mini{background:#fffaf0;color:#1d1930;border:6px solid var(--accent);border-radius:18px;padding:12px 6px;text-align:center;animation:flipin .6s backwards}
+.mini:nth-child(2){animation-delay:.35s;border-color:var(--red)}
+.mini .art{font-size:60px}
+.mini .label{color:#6b6486;margin:0}
+.mini b{display:block;font-size:20px;line-height:1.2;overflow-wrap:anywhere}
+.hero{display:flex;justify-content:center;margin-bottom:10px}
+.table{background:radial-gradient(circle,#2f7d5b,#1c4d39);border:6px solid #6b4a2b;border-radius:24px;padding:16px 12px;margin-bottom:14px;text-align:center}
+.die{display:inline-grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:96px;height:96px;padding:12px;background:#fffaf0;border:0;border-radius:20px;box-shadow:0 8px 0 #cfc6ad,0 16px 22px #0008;margin-bottom:16px}
+.die:disabled{opacity:1}
+.die i{width:16px;height:16px;border-radius:50%;place-self:center;background:#1d1930}
+.die.rolling{animation:tumble .8s ease-in-out}
+.who{font-size:20px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+@keyframes tumble{25%{transform:translateY(-26px) rotate(110deg)}55%{transform:translateY(0) rotate(250deg)}75%{transform:translateY(-10px) rotate(320deg)}100%{transform:rotate(360deg)}}
+@keyframes dealin{from{opacity:0;transform:translateY(46px) rotate(-7deg)}}
+@keyframes flipin{from{opacity:0;transform:rotateY(-100deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.big{font-size:34px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.timer{font-size:80px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.timer.low{color:var(--red)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.list button{display:block;width:100%;text-align:left;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.win{color:var(--green)}.lose{color:var(--red)}
+details summary{cursor:pointer;min-height:32px}
+details li{margin:6px 0 0 18px;color:var(--mute)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+"use strict";
+const PACKS = {
+ "Joylar":["Bozor","Choyxona","To'yxona","Maktab","Kasalxona","Aeroport","Metro","Stadion","Kutubxona","Sartaroshxona","Hammom","Muzey","Sirk","Dorixona","Bank","Poyezd","Plyaj","Kinoteatr","Restoran","Zavod","Ferma","Universitet","Mehmonxona","Novvoyxona"],
+ "Ovqatlar":["Osh","Somsa","Manti","Lag'mon","Shashlik","Norin","Chuchvara","Mastava","Dimlama","Halim","Sumalak","Patir","Qurt","Nisholda","Pitsa","Burger","Tovuq kabob","Shirguruch","Achchiq-chuchuk","Muzqaymoq","Holva","Qazi"],
+ "Hayvonlar":["Tuya","Eshak","Ot","Qo'y","Echki","Sigir","Xo'roz","Mushuk","It","Tulki","Bo'ri","Ayiq","Fil","Jirafa","Maymun","Timsoh","Delfin","Burgut","Toshbaqa","Kirpi","Pingvin","Arslon"],
+ "Kasblar":["O'qituvchi","Shifokor","Haydovchi","Oshpaz","Sartarosh","Quruvchi","Uchuvchi","Dehqon","Novvoy","Politsiyachi","O't o'chiruvchi","Dasturchi","Bloger","Sotuvchi","Tikuvchi","Futbolchi","Qo'shiqchi","Santexnik","Fotograf","Tarjimon","Sudya","Kosmonavt"],
+ "Buyumlar":["Telefon","Choynak","Piyola","Qozon","Gilam","Ko'rpacha","Soat","Ko'zoynak","Kalit","Soyabon","Velosiped","Muzlatgich","Televizor","Dazmol","Supurgi","Do'ppi","Chopon","Oyna","Quloqchin","Pult","Sumka","Qaychi"],
+ "To'y va bayram":["Kelin salom","Nahorgi osh","Karnay-surnay","Kuyov navkar","Sarpo","Fotiha","Beshik to'y","Navro'z","Hayit","Tug'ilgan kun","Bitiruv kechasi","Yangi yil","Qiz bazmi","To'yona","Lapar","Raqs"]
+};
+const ART = {};
+("🛒 🍵 💒 🏫 🏥 ✈️ 🚇 🏟️ 📚 💈 🛁 🏛️ 🎪 💊 🏦 🚂 🏖️ 🎬 🍽️ 🏭 🚜 🎓 🏨 🍞|"+
+ "🍛 🥟 🥠 🍜 🍢 🍝 🥣 🍲 🥘 🥄 🌱 🥯 ⚪ 🍯 🍕 🍔 🍗 🍚 🥗 🍨 🍬 🌭|"+
+ "🐫 🐴 🐎 🐑 🐐 🐄 🐓 🐈 🐕 🦊 🐺 🐻 🐘 🦒 🐒 🐊 🐬 🦅 🐢 🦔 🐧 🦁|"+
+ "👩‍🏫 🩺 🚗 👨‍🍳 ✂️ 👷 👨‍✈️ 👨‍🌾 🥖 👮 🚒 💻 🤳 🛍️ 🧵 ⚽ 🎤 🔧 📷 🗣️ ⚖️ 🚀|"+
+ "📱 ☕ 🍵 🍲 🟥 🛏️ ⌚ 👓 🔑 ☂️ 🚲 🧊 📺 ♨️ 🧹 🧢 🧥 🖼️ 🎧 🎛️ 👜 ✂️|"+
+ "👰 🍛 🎺 🐎 🎁 🤲 👶 🌷 🌙 🎂 🎓 🎄 💃 💵 🎶 🕺").split("|")
+ .forEach((line,i)=>{ const words=Object.values(PACKS)[i]; line.split(" ").forEach((e,j)=>ART[words[j]]=e); });
+const ICON = {"Joylar":"🗺️","Ovqatlar":"🍛","Hayvonlar":"🐫","Kasblar":"🧰","Buyumlar":"🎒","To'y va bayram":"🎉"};
+const FACES = ["🦊","🐯","🐼","🦁","🐸","🐵","🐨","🦉","🐺","🐰","🐻","🐧"];
+// O'z qahramonimiz: shlyapali ayg'oqchi
+const SPY = size => `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+ <path d="M18 118c4-30 20-40 42-40s38 10 42 40z" fill="#3b3363"/><path d="M60 80 44 94l16 24 16-24z" fill="#ff6b6b"/>
+ <circle cx="60" cy="58" r="26" fill="#f2c6a0"/><path d="M34 52h52v12c-8 6-18 4-22-4h-8c-4 8-14 10-22 4z" fill="#171427"/>
+ <circle cx="47" cy="59" r="3" fill="#fff"/><circle cx="73" cy="59" r="3" fill="#fff"/>
+ <path d="M50 74q11 6 21-3" stroke="#171427" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <path d="M36 40c2-18 12-28 24-28s22 10 24 28z" fill="#ffc93c"/><rect x="35" y="36" width="50" height="7" fill="#171427"/>
+ <ellipse cx="60" cy="44" rx="44" ry="7" fill="#e0a91f"/></svg>`;
+
+const QUESTIONS = ["Bu yerga (bunga) oxirgi marta qachon duch kelgansan?","Bu senga yoqadimi? Nega?","Bu qaysi faslga ko'proq mos?","Buni bolalar ham biladimi?","Bu qimmatmi yoki arzonmi?","Bunda qanday ovoz eshitiladi?","Buning rangi qanaqa bo'ladi?","Bu bilan nima qilish mumkin emas?","Buni uyda uchratsa bo'ladimi?","Bu haqda bobong nima degan bo'lardi?"];
+const KEY = "aygoqchi-v1";
+const fresh = () => ({screen:"setup",names:["1-o'yinchi","2-o'yinchi","3-o'yinchi","4-o'yinchi"],packs:["Joylar","Ovqatlar"],minutes:5,spyCount:1,hint:false,scores:{},used:[],round:null});
+let S = fresh();
+const app = document.getElementById("app");
+let revealed = false, seen = false, tick = null, audio = null, lock = null;
+
+const save = () => { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} };
+const esc = t => String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd = n => { const a=new Uint32Array(1), lim=4294967296-4294967296%n; do{crypto.getRandomValues(a)}while(a[0]>=lim); return a[0]%n; };
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]} return a; };
+const maxSpies = () => S.names.length>=7 ? 2 : 1;
+const go = screen => { S.screen=screen; revealed=false; seen=false; save(); render(); window.scrollTo(0,0); };
+
+function beep(freq,dur){
+  try{ audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    const o=audio.createOscillator(), g=audio.createGain();
+    o.frequency.value=freq; g.gain.setValueAtTime(.25,audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);
+    o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime+dur);
+  }catch(e){}
+}
+async function awake(on){
+  try{ if(on && !lock && navigator.wakeLock) lock=await navigator.wakeLock.request("screen");
+       if(!on && lock){ const l=lock; lock=null; await l.release(); } }catch(e){ lock=null; }
+}
+
+const PIPS = [[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
+const pips = n => [...Array(9)].map((_,k)=>PIPS[n-1].includes(k)?"<i></i>":"<span></span>").join("");
+let rolling = false;
+function roll(){
+  const r=S.round; if(rolling) return; rolling=true;
+  // Oldingi javob beruvchi endi savol beradi; tosh hech qachon o'ziga tushmaydi.
+  const asker = r.target ?? r.asker ?? r.first;
+  const die = rnd(6)+1;
+  r.asker=asker; r.die=die; r.target=(asker + ((die-1)%(S.names.length-1)) + 1) % S.names.length;
+  save();
+  const el=document.getElementById("die");
+  document.getElementById("who").textContent="...";
+  el.classList.add("rolling");
+  const spin=setInterval(()=>{ el.innerHTML=pips(rnd(6)+1); beep(200+rnd(200),.04); },100);
+  setTimeout(()=>{ clearInterval(spin); rolling=false; if(S.screen==="play"){ render(); beep(700,.15);
+    try{navigator.vibrate&&navigator.vibrate(80)}catch(e){} } },800);
+}
+
+function startRound(){
+  S.names = S.names.map((n,i)=>n.trim()||`${i+1}-o'yinchi`);
+  const seenN = {};
+  S.names = S.names.map(n=>{ seenN[n]=(seenN[n]||0)+1; return seenN[n]>1 ? `${n} ${seenN[n]}` : n; });
+  S.spyCount = Math.min(S.spyCount,maxSpies());
+  const all = S.packs.flatMap(p=>PACKS[p].map(w=>({w,p})));
+  let pool = all.filter(x=>!S.used.includes(x.w));
+  if(!pool.length){ S.used=S.used.filter(w=>!all.some(x=>x.w===w)); pool=all; }
+  const pick = pool[rnd(pool.length)];
+  S.used.push(pick.w);
+  const spies = shuffle(S.names.map((_,i)=>i)).slice(0,S.spyCount);
+  const total = S.minutes*60;
+  S.round = {word:pick.w,pack:pick.p,spies,turn:0,total,left:total,end:null,first:rnd(S.names.length),q:rnd(QUESTIONS.length),accused:null,options:null,result:null};
+  go("pass");
+}
+
+function remaining(){ const r=S.round; return r.end ? Math.max(0,Math.ceil((r.end-Date.now())/1000)) : r.left; }
+function toggleTimer(){
+  const r=S.round;
+  if(r.end){ r.left=remaining(); r.end=null; } else if(r.left>0){ r.end=Date.now()+r.left*1000; beep(660,.12); }
+  save(); render();
+}
+function paintTimer(){
+  const t=document.getElementById("time"); if(!t) return;
+  const left=remaining(), r=S.round;
+  t.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;
+  t.classList.toggle("low",left<=30);
+  document.getElementById("prog").style.width=(left/r.total*100)+"%";
+  if(r.end && left===0){
+    r.left=0; r.end=null; save();
+    [0,350,700].forEach(d=>setTimeout(()=>beep(880,.3),d));
+    try{navigator.vibrate&&navigator.vibrate([300,100,300])}catch(e){}
+    render();
+  }
+}
+
+function finish(winner,guess){
+  const r=S.round;
+  r.result={winner,guess:guess||null};
+  S.names.forEach((n,i)=>{
+    const spy=r.spies.includes(i);
+    let p=0;
+    if(winner==="civil" && !spy) p=1;
+    if(winner==="spy" && spy) p = guess ? 1 : 2;
+    S.scores[n]=(S.scores[n]||0)+p;
+  });
+  go("result");
+}
+function accuse(i){
+  const r=S.round; r.accused=i;
+  if(!r.spies.includes(i)) return finish("spy");
+  const others=shuffle(PACKS[r.pack].filter(w=>w!==r.word)).slice(0,7);
+  r.options=shuffle([r.word,...others]);
+  go("guess");
+}
+
+const VIEWS = {
+setup(){
+  const chip=(act,val,label,on)=>`<button data-act="${act}" data-val="${esc(val)}" aria-pressed="${on}">${esc(label)}</button>`;
+  return `<div class="hero">${SPY(110)}</div><h1>Ayg'oqchi kim?</h1><p class="sub">Bitta telefon, 3–12 do'st. Kim o'zini bilgandek ko'rsatyapti?</p>
+  <div class="box"><span class="label">O'yinchilar (${S.names.length})</span>
+   ${S.names.map((n,i)=>`<div class="row"><input type="text" maxlength="16" data-name="${i}" value="${esc(n)}" aria-label="${i+1}-o'yinchi ismi">
+     <button data-act="del" data-val="${i}" aria-label="O'chirish" ${S.names.length<=3?"disabled":""}>✕</button></div>`).join("")}
+   <button class="ghost" data-act="add" ${S.names.length>=12?"disabled":""}>+ O'yinchi qo'shish</button></div>
+  <div class="box"><span class="label">So'z mavzulari</span><div class="cards">${Object.keys(PACKS).map(p=>`<button style="animation:none" data-act="pack" data-val="${esc(p)}" aria-pressed="${S.packs.includes(p)}"><span>${ICON[p]}</span>${esc(p)}</button>`).join("")}</div></div>
+  <div class="box"><span class="label">Muhokama vaqti</span><div class="chips">${[3,5,8,10].map(m=>chip("min",m,m+" daqiqa",S.minutes===m)).join("")}</div></div>
+  <div class="box"><span class="label">Ayg'oqchilar soni (2 ta uchun kamida 7 kishi)</span><div class="chips">
+   ${chip("spy",1,"1 ta",Math.min(S.spyCount,maxSpies())===1)}${maxSpies()>1?chip("spy",2,"2 ta",S.spyCount===2):""}</div></div>
+  <div class="box"><span class="label">Boshlovchilar uchun</span><div class="chips">${chip("hint","",`Ayg'oqchi mavzuni ko'rsin: ${S.hint?"ha":"yo'q"}`,S.hint)}</div></div>
+  <div class="box"><details><summary>Qoidalar</summary><ul>
+   <li>Telefonni qo'ldan qo'lga uzating. Har kim o'z kartasini yashirin ko'radi.</li>
+   <li>Hamma bitta so'zni ko'radi, ayg'oqchi esa ko'rmaydi.</li>
+   <li>O'rtadagi narda toshini tashlang: u kim kimga savol berishini belgilaydi. Keyin javob bergan odam toshni tashlaydi.</li>
+   <li>So'zni to'g'ridan-to'g'ri aytmang.</li>
+   <li>Oxirida birga bitta gumondorni tanlaysiz.</li>
+   <li>Ayg'oqchi topilmasa, u 2 ochko oladi.</li>
+   <li>Topilsa-yu so'zni to'g'ri aytsa, 1 ochko oladi.</li>
+   <li>Topilib, so'zni bilmasa, qolgan har kim 1 ochko oladi.</li></ul></details></div>
+  <button class="primary" data-act="start" ${S.packs.length?"":"disabled"}>${S.packs.length?"O'yinni boshlash":"Kamida bitta mavzu tanlang"}</button>`;
+},
+pass(){
+  const r=S.round, i=r.turn;
+  const last=i===S.names.length-1;
+  return `<p class="sub">${i+1} / ${S.names.length}</p><h2>${FACES[i]} Telefonni bering: ${esc(S.names[i])}</h2><p class="sub">Boshqalar ekranga qaramasin.</p>
+  <div class="deal"><button class="secret" id="secret" aria-label="Kartani ko'rish uchun bosib turing"><div class="flip">
+    <div class="face back"><div class="seal">${SPY(104)}</div><div class="hold">Bosib turing</div></div>
+    <div class="face front" id="front" aria-live="polite"></div></div></button></div>
+  <button class="primary" data-act="next" id="next" ${seen?"":"disabled"}>${last?"Muhokamani boshlash":"Ko'rdim, keyingisiga"}</button>
+  <button class="ghost" data-act="quit">Raundni bekor qilish</button>`;
+},
+play(){
+  const r=S.round;
+  const asker=r.asker??r.first, who=i=>`${FACES[i]} ${esc(S.names[i])}`;
+  return `<h2>Savol-javob vaqti</h2><p class="sub">Toshni tashlang: kim kimga savol berishini tosh hal qiladi.</p>
+  <div class="table"><button class="die" id="die" data-act="roll" aria-label="Toshni tashlash">${pips(r.die||5)}</button>
+   <div class="who" id="who" aria-live="polite">${r.target==null ? `${who(asker)} toshni tashlaydi` : `${who(asker)} → ${who(r.target)}<br>ga savol beradi`}</div></div>
+  <div class="timer" id="time" role="timer"></div><div class="bar"><i id="prog"></i></div>
+  <button class="primary" data-act="timer" ${r.left===0?"disabled":""}>${r.end?"To'xtatib turish":r.left===0?"Vaqt tugadi":r.left<r.total?"Davom etish":"Vaqtni boshlash"}</button>
+  <div class="box" style="margin-top:14px"><span class="label">Savol topolmasangiz</span><p>${esc(QUESTIONS[r.q])}</p>
+   <button class="ghost" data-act="q">Boshqa savol</button></div>
+  <button class="ghost" data-act="vote">Ovoz berishga o'tish</button>
+  <button class="ghost" data-act="quit">Raundni bekor qilish</button>`;
+},
+vote(){
+  return `<h2>Ayg'oqchi kim?</h2><p class="sub">Uchgacha sanab, hamma barobar ko'rsatsin. Eng ko'p ko'rsatilganini bosing.</p>
+  <div class="cards">${S.names.map((n,i)=>`<button style="animation-delay:${i*60}ms" data-act="accuse" data-val="${i}"><span>${FACES[i]}</span>${esc(n)}</button>`).join("")}</div>
+  <button class="ghost" data-act="tie">Ovozlar teng, kelisha olmadik</button>
+  <button class="ghost" data-act="back">Muhokamaga qaytish</button>`;
+},
+guess(){
+  const r=S.round;
+  return `<h2 class="win">Topdingiz! ${esc(S.names[r.accused])} ayg'oqchi</h2>
+  <p class="sub">Oxirgi imkoniyat: ayg'oqchi maxfiy so'zni tanlasin. Yordam bermang.</p>
+  <div class="cards">${r.options.map((w,i)=>`<button style="animation-delay:${i*60}ms" data-act="guess" data-val="${i}"><span>${ART[w]}</span>${esc(w)}</button>`).join("")}</div>`;
+},
+result(){
+  const r=S.round, res=r.result, civil=res.winner==="civil";
+  let why;
+  if(civil) why=`Ayg'oqchi "${res.wrong||"boshqa so'z"}" dedi va adashdi.`;
+  else if(res.guess) why="Ayg'oqchi topildi, lekin so'zni to'g'ri aytdi.";
+  else if(r.accused===null) why="Kelisha olmadingiz, ayg'oqchi qutulib qoldi.";
+  else why=`${S.names[r.accused]} begunoh edi.`;
+  const table=S.names.map(n=>[n,S.scores[n]||0]).sort((a,b)=>b[1]-a[1]);
+  return `<h1 class="${civil?"win":"lose"}">${civil?"Davra yutdi":"Ayg'oqchi yutdi"}</h1><p class="sub">${esc(why)}</p>
+  <div class="duo"><div class="mini"><span class="label">Maxfiy so'z</span><div class="art">${ART[r.word]}</div><b>${esc(r.word)}</b></div>
+   <div class="mini"><span class="label">Ayg'oqchi</span><div class="art">${r.spies.map(i=>FACES[i]).join("")}</div><b>${esc(r.spies.map(i=>S.names[i]).join(", "))}</b></div></div>
+  <div class="box"><span class="label">Ochkolar</span><table>${table.map(([n,s])=>`<tr><td>${esc(n)}</td><td>${s}</td></tr>`).join("")}</table></div>
+  <button class="primary" data-act="start">Yana bir raund</button>
+  <button class="ghost" data-act="quit">O'yinchi yoki sozlamani o'zgartirish</button>
+  <button class="ghost" data-act="reset">Ochkolarni nolga tushirish</button>`;
+}
+};
+
+function render(){
+  app.innerHTML = VIEWS[S.screen]();
+  clearInterval(tick); tick=null;
+  if(S.screen==="play"){ paintTimer(); if(S.round.end) tick=setInterval(paintTimer,250); }
+  awake(S.screen==="play");
+  if(S.screen==="pass") bindSecret();
+}
+
+function cardFace(){
+  const r=S.round, spy=r.spies.includes(r.turn);
+  const art = spy ? SPY(120) : ART[r.word], corner = spy ? "🕵️" : ART[r.word];
+  return `<span class="corner">${corner}</span><span class="corner br">${corner}</span>`+(spy
+    ? `<div>${art}</div><div class="big">Siz ayg'oqchisiz</div><div>${S.hint?"Mavzu: "+esc(r.pack):"So'zni suhbatdan toping"}</div>`
+    : `<div class="label">Maxfiy so'z · ${esc(r.pack)}</div><div class="art">${art}</div><div class="big">${esc(r.word)}</div><div>Sezdirmang!</div>`);
+}
+function bindSecret(){
+  const el=document.getElementById("secret"), front=document.getElementById("front");
+  let wipe=null;
+  const set=on=>{
+    if(revealed===on) return;
+    revealed=on; clearTimeout(wipe);
+    if(on){ seen=true; front.innerHTML=cardFace(); beep(520,.08); }
+    else wipe=setTimeout(()=>front.innerHTML="",420);
+    el.classList.toggle("open",on);
+    document.getElementById("next").disabled=!(seen&&!on);
+  };
+  el.addEventListener("pointerdown",e=>{ try{el.setPointerCapture(e.pointerId)}catch(x){} set(true); });
+  ["pointerup","pointercancel","lostpointercapture","blur"].forEach(ev=>el.addEventListener(ev,()=>set(false)));
+  el.addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); set(true); } });
+  el.addEventListener("keyup",()=>set(false));
+  el.addEventListener("contextmenu",e=>e.preventDefault());
+}
+
+app.addEventListener("input",e=>{ const i=e.target.dataset.name; if(i!==undefined){ S.names[+i]=e.target.value; save(); } });
+app.addEventListener("focusin",e=>{ if(e.target.dataset.name!==undefined && /^\d+-o'yinchi$/.test(e.target.value)) e.target.select(); });
+
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b||b.disabled) return;
+  const v=b.dataset.val, r=S.round;
+  const redraw=()=>{ save(); render(); };
+  switch(b.dataset.act){
+    case "add": { let n=S.names.length+1; while(S.names.includes(`${n}-o'yinchi`)) n++; S.names.push(`${n}-o'yinchi`); redraw(); break; }
+    case "del": S.names.splice(+v,1); redraw(); break;
+    case "pack": S.packs=S.packs.includes(v)?S.packs.filter(p=>p!==v):[...S.packs,v]; redraw(); break;
+    case "min": S.minutes=+v; redraw(); break;
+    case "spy": S.spyCount=+v; redraw(); break;
+    case "hint": S.hint=!S.hint; redraw(); break;
+    case "start": startRound(); break;
+    case "next": if(r.turn<S.names.length-1){ r.turn++; go("pass"); } else go("play"); break;
+    case "roll": roll(); break;
+    case "timer": toggleTimer(); break;
+    case "q": r.q=(r.q+1)%QUESTIONS.length; redraw(); break;
+    case "vote": r.left=remaining(); r.end=null; go("vote"); break;
+    case "back": go("play"); break;
+    case "accuse": accuse(+v); break;
+    case "tie": r.accused=null; finish("spy"); break;
+    case "guess": { const w=r.options[+v];
+      if(w===r.word) finish("spy",w); else { finish("civil"); S.round.result.wrong=w; redraw(); } break; }
+    case "quit": S.round=null; go("setup"); break;
+    case "reset": S.scores={}; redraw(); break;
+  }
+});
+
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && S.screen==="play"){ lock=null; render(); } });
+
+function start(hot){
+  let data = hot && hot.S;
+  if(!data){ try{ data=JSON.parse(localStorage.getItem(KEY)) }catch(e){} }
+  if(data && VIEWS[data.screen] && Array.isArray(data.names)) S={...fresh(),...data};
+  if(!S.round && S.screen!=="setup") S.screen="setup";
+  render();
+}
+window.claude?.hot?.snapshot(()=>({S}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
