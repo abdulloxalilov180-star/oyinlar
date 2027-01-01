@@ -76,6 +76,43 @@ li{margin:5px 0 0 18px;color:var(--mute)}
 .picks button[aria-pressed=true]{background:var(--accent);color:#1a1400;border-color:var(--accent)}
 .money{display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .money b{flex:1;text-align:center}
+/* haqiqiy stol: yog'och stol, qalin taxta, 3D kubik, tik donalar */
+body{background:repeating-linear-gradient(94deg,#0000 0 23px,#0000001c 23px 25px),radial-gradient(ellipse at 50% 20%,#7a5334,#2c1b10 75%) fixed;background-color:#2c1b10}
+.stage{padding-bottom:14px}
+.board{border:0;border-radius:4px;background:repeating-radial-gradient(circle at 30% 40%,#0000 0 3px,#0000000d 3px 4px),radial-gradient(circle,#2f8f6a,#17503f 75%);box-shadow:0 0 0 3px #d9b075,0 40px 34px #000b}
+.edge{position:absolute;background:repeating-linear-gradient(0deg,#a9713f 0 3px,#8a5a30 3px 7px);pointer-events:none}
+.edge.b{left:-3px;right:-3px;top:calc(100% + 3px);height:18px;transform-origin:top;transform:rotateX(-90deg)}
+.edge.l{top:-3px;bottom:-3px;right:calc(100% + 3px);width:18px;transform-origin:right;transform:rotateY(-90deg);filter:brightness(.7)}
+.edge.r{top:-3px;bottom:-3px;left:calc(100% + 3px);width:18px;transform-origin:left;transform:rotateY(90deg);filter:brightness(.8)}
+.cell{box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 #0002}
+.center,.dice{transform-style:preserve-3d}
+.dice{gap:16px;transform:none}
+.cube{--h:clamp(17px,5.4vw,26px);position:relative;display:block;width:calc(var(--h)*2);height:calc(var(--h)*2);transform-style:preserve-3d;transform:translateZ(var(--h))}
+.spin{position:absolute;inset:0;transform-style:preserve-3d}
+.cube .die{position:absolute;inset:0;width:100%;height:100%;border-radius:18%;box-shadow:inset 0 0 8px #0003;background:#fffaf0;backface-visibility:hidden}
+.cube .die:nth-child(1){transform:translateZ(var(--h))}
+.cube .die:nth-child(2){transform:rotateX(90deg) translateZ(var(--h));filter:brightness(.6)}
+.cube .die:nth-child(3){transform:rotateY(90deg) translateZ(var(--h));filter:brightness(.82)}
+.cube .die:nth-child(4){transform:rotateY(-90deg) translateZ(var(--h));filter:brightness(.82)}
+.cube .die:nth-child(5){transform:rotateX(-90deg) translateZ(var(--h));filter:brightness(.6)}
+.cube .die:nth-child(6){transform:rotateY(180deg) translateZ(var(--h))}
+.rolling .die{animation:none}
+.rolling .cube{animation:hop .7s ease-in-out}
+.rolling .spin{animation:spin .7s ease-out}
+@keyframes hop{45%{transform:translateZ(90px)}80%{transform:translateZ(var(--h))}90%{transform:translateZ(36px)}}
+@keyframes spin{from{transform:rotateX(-720deg) rotateY(-540deg) rotateZ(-180deg)}}
+#toks{display:contents}
+.tokens{transform-style:preserve-3d;transform:translateZ(2px)}
+.tok{display:flex;flex-direction:column;align-items:center;width:46%;aspect-ratio:auto;background:none;border:0;border-radius:0;box-shadow:none;transform-origin:50% 100%;transform:translateY(-55%) rotateX(-55deg)}
+.tok b{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:clamp(12px,3.6vw,18px);background:radial-gradient(circle at 32% 28%,#fff9,var(--c) 55%,#0008);z-index:1}
+.tok s{width:100%;height:clamp(14px,4.6vw,22px);margin-top:-4px;clip-path:polygon(32% 0,68% 0,100% 100%,0 100%);background:linear-gradient(90deg,#0007,var(--c) 30%,#fff8 42%,var(--c) 60%,#0009)}
+.tok.now{animation:bob .6s infinite alternate}
+@keyframes bob{from{transform:translateY(-55%) rotateX(-55deg)}to{transform:translateY(-75%) rotateX(-55deg)}}
+.tower i{background:repeating-linear-gradient(90deg,#0000 0 4px,#ffe9a8 4px 7px,#0000 7px 9px),repeating-linear-gradient(0deg,#0000 0 4px,#0006 4px 8px),var(--c);border:1px solid #0006;opacity:1}
+.tower .top{background:linear-gradient(135deg,#fff7,#0000 50%,#0005),var(--c);filter:none;border:2px solid #fff9}
+.shop3d{position:absolute;width:7%;height:7%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;transform-origin:bottom;transform:translateZ(1px) rotateX(-55deg);pointer-events:none}
+.shop3d i{width:130%;height:7px;background:repeating-linear-gradient(90deg,var(--c) 0 5px,#fff 5px 10px);border-radius:3px 3px 0 0}
+.shop3d b{width:110%;background:#f4e3c1;border:1px solid #6b4a2b;font-size:clamp(11px,3.4vw,17px);line-height:1.2;text-align:center}
 </style>
 </head>
 <body>
@@ -127,7 +164,7 @@ const pid=store(sessionStorage,"pid")||newId(16); store(sessionStorage,"pid",pid
 let myName=store(localStorage,"aygoqchi-name")||"";
 let role=null, code="", peer=null, conn=null, H=null, V=null, note="", offline=false;
 let conns={}, tick=null, lastHeard=0, audio=null;
-let sel=null, draft=null, anim=null, moving=false, lastMove=null;
+let biz=false, sel=null, draft=null, anim=null, moving=false, lastMove=null;
 function beep(f,d){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
 
 // ================= QOIDALAR (xona egasining telefonida hisoblanadi) =================
@@ -136,16 +173,35 @@ const label=p=>`${p.piece} ${p.name}`;
 const fullSet=(g,d,who)=>CELLS.every((c,i)=>c.d!==d||g.own[i]?.p===who);
 const rent=(g,i)=>{const o=g.own[i];let r=Math.round(CELLS[i].price*.15)*FLOOR_RENT[o.f];if(!o.f&&fullSet(g,CELLS[i].d,o.p))r*=2;return r};
 const buildCost=i=>Math.round(CELLS[i].price/2);
-const worth=(g,k)=>g.players[k].money+Object.entries(g.own).reduce((s,[i,o])=>o.p===k?s+CELLS[i].price+o.f*buildCost(i):s,0);
+const worth=(g,k)=>g.players[k].money+Object.entries(g.own).reduce((s,[i,o])=>o.p===k?s+CELLS[i].price+o.f*buildCost(i)+(o.shop!==undefined?SHOPS[o.shop][2]:0):s,0)-(g.players[k].debt||0);
 const alive=()=>G().players.filter(p=>!p.out);
 const say=t=>{G().log.unshift(t);G().log.length=Math.min(G().log.length,8)};
-const JAIL=7, BAIL=50;
+const JAIL=7, BAIL=50, LOAN=500, MAXDEBT=1500;
+// [nom, belgi, ochish narxi, tushum (kam), tushum (ko'p), xarajat] — har aylanishda
+const SHOPS=[["Novvoyxona","🍞",100,30,80,15],["Choyxona","🍵",200,60,160,35],["Dorixona","💊",300,100,230,55],["Supermarket","🏬",500,150,420,110]];
+CARDS.push(["💡","Svet va gaz puli keldi",-70],["🤒","Kasal bo'lib, dori oldingiz",-120],["💼","Ishda mukofot oldingiz",200],
+  ["🕵️","Soliq tekshiruvi: har do'kon uchun 50 to'lang",0,"audit"],["🔥","Yong'in: bitta do'koningiz kuydi",0,"fire"]);
+const shopsOf=k=>Object.keys(G().own).filter(i=>G().own[i].p===k&&G().own[i].shop!==undefined);
+// Boshlanishdan o'tganda: maosh, do'kon foydasi yoki zarari, kredit foizi
+function lap(k){
+  const g=G(),p=g.players[k];
+  p.money+=200;say(`${label(p)} maosh oldi: +200`);
+  const list=shopsOf(k);
+  if(list.length){
+    let sales=0,cost=0;
+    list.forEach(i=>{const x=SHOPS[g.own[i].shop];sales+=x[3]+rnd(x[4]-x[3]+1);cost+=x[5]});
+    const net=sales-cost;
+    say(`${label(p)} do'konlari: tushum ${sales}, xarajat ${cost}, ${net>=0?"foyda +"+net:"zarar "+net}`);
+    if(net>=0)p.money+=net; else pay(k,-net);
+  }
+  if(p.debt&&!p.out){const f=Math.round(p.debt*.1);say(`${label(p)} kredit foizi: -${f}`);pay(k,f)}
+}
 
 function newGame(){
   const seats=H.players.filter(online).slice(0,6);
   if(seats.length<2) return;
   H.ids=seats.map(p=>p.pid);
-  H.g={players:seats.map((p,i)=>({name:p.name,piece:PIECES[i],color:COLORS[i],money:1500,pos:0,jail:0,out:false})),own:{},turn:0,round:1,phase:"roll",dice:[3,4],double:false,card:null,msg:"",log:[],winner:null,auction:null,trade:null,move:null,moveN:H.n=(H.n||0)+100};
+  H.g={players:seats.map((p,i)=>({name:p.name,piece:PIECES[i],color:COLORS[i],money:1500,debt:0,pos:0,jail:0,out:false})),own:{},turn:0,round:1,phase:"roll",dice:[3,4],double:false,card:null,msg:"",log:[],winner:null,auction:null,trade:null,move:null,moveN:H.n=(H.n||0)+100};
   H.screen="game";
 }
 // pul to'lash: yetmasa qavat va ko'chalar yarim narxda sotiladi
@@ -153,6 +209,8 @@ function pay(k,amount,to){
   const g=G(),p=g.players[k];
   const mine=()=>Object.keys(g.own).filter(i=>g.own[i].p===k).sort((a,b)=>CELLS[a].price-CELLS[b].price);
   while(p.money<amount){
+    const withS=mine().find(i=>g.own[i].shop!==undefined);
+    if(withS){p.money+=SHOPS[g.own[withS].shop][2]/2;delete g.own[withS].shop;say(`${label(p)} do'konini sotdi`);continue}
     const withF=mine().find(i=>g.own[i].f>0);
     if(withF){g.own[withF].f--;p.money+=Math.round(buildCost(withF)/2);say(`${label(p)} qavat sotdi`);continue}
     const any=mine()[0]; if(any===undefined) break;
@@ -185,9 +243,11 @@ function drawCard(){
   if(money>0)p.money+=money; else if(money<0)pay(k,-money);
   if(kind==="gift")g.players.forEach((q,j)=>{if(j!==k&&!q.out)pay(j,50,k)});
   if(kind==="repair"){const f=Object.values(g.own).reduce((s,o)=>o.p===k?s+o.f:s,0);pay(k,f*40)}
-  if(kind==="start"){p.pos=0;p.money+=200}
+  if(kind==="start"){p.pos=0;lap(k)}
+  if(kind==="audit") pay(k,shopsOf(k).length*50);
+  if(kind==="fire"){const l=shopsOf(k);if(l.length){delete g.own[l[rnd(l.length)]].shop}}
   if(kind==="jail") toJail();
-  if(kind==="move"){const to=p.pos+3;if(to>=CELLS.length)p.money+=200;p.pos=to%CELLS.length;land();g.card=n}
+  if(kind==="move"){const to=p.pos+3;p.pos=to%CELLS.length;if(to>=CELLS.length)lap(k);if(!p.out)land();g.card=n}
 }
 function roll(){
   const g=G(),k=g.turn,p=me(); g.card=null; g.msg="";
@@ -199,8 +259,10 @@ function roll(){
   }else g.double=dbl;
   const steps=d[0]+d[1];
   g.move={id:++g.moveN,k,from:p.pos,steps};
-  if(p.pos+steps>=CELLS.length){p.money+=200;say(`${label(p)} aylanib chiqdi: +200 tanga`)}
+  const passed=p.pos+steps>=CELLS.length;
   p.pos=(p.pos+steps)%CELLS.length;
+  if(passed)lap(k);
+  if(p.out){g.phase="done";return}
   land();
 }
 function end(){
@@ -280,6 +342,19 @@ function handle(id,a,val){
       const here=g.phase==="build"&&i===cur.pos;
       if(!o||o.p!==k||o.f>=MAXF||p.money<buildCost(i)||!(here||fullSet(g,CELLS[i].d,k))) return;
       p.money-=buildCost(i);o.f++;say(`${label(p)} ${CELLS[i].name}da ${o.f}-qavat qurdi`);if(here)g.phase="done";
+    }
+    else if(["shop","sell","loan","repay"].includes(a)&&mine&&!g.trade&&["roll","buy","build","done"].includes(g.phase)){
+      if(a==="loan"){if((p.debt||0)+LOAN>MAXDEBT)return;p.debt=(p.debt||0)+LOAN;p.money+=LOAN;say(`${label(p)} bankdan ${LOAN} kredit oldi`)}
+      else if(a==="repay"){if(!p.debt||p.money<LOAN)return;p.debt-=LOAN;p.money-=LOAN;say(`${label(p)} ${LOAN} kredit qaytardi`)}
+      else{
+        const [i,what]=String(val).split(":"),o=g.own[i];
+        if(!o||o.p!==k) return;
+        if(a==="shop"){const x=SHOPS[what];if(!x||o.shop!==undefined||p.money<x[2])return;p.money-=x[2];o.shop=+what;say(`${label(p)} ${CELLS[i].name}da ${x[0]} ochdi`)}
+        else if(what==="shop"&&o.shop!==undefined){p.money+=SHOPS[o.shop][2]/2;delete o.shop;say(`${label(p)} do'konini sotdi`)}
+        else if(what==="floor"&&o.f){o.f--;p.money+=Math.round(buildCost(i)/2);say(`${label(p)} qavat sotdi`)}
+        else if(what==="street"&&!o.f&&o.shop===undefined){delete g.own[i];p.money+=Math.round(CELLS[i].price/2);say(`${label(p)} ${CELLS[i].name}ni sotdi`)}
+        else return;
+      }
     }
     else if(a==="next"&&mine&&g.phase==="done") nextTurn();
     else if(a==="bid"&&g.phase==="auction"){
@@ -400,7 +475,7 @@ async function apply(v){
   const m=v.g&&v.g.move;
   if(v.g&&!m) lastMove=0; // yangi o'yin: birinchi yurish ham animatsiya bilan
   if(m&&m.id!==lastMove){
-    const first=lastMove===null; lastMove=m.id; sel=null;
+    const first=lastMove===null; lastMove=m.id; sel=null; biz=false;
     if(!first&&prev&&prev.g){
       moving=m.id; anim={k:m.k,pos:m.from}; render();
       document.getElementById("dice")?.classList.add("rolling"); beep(260,.2); await wait(700);
@@ -410,21 +485,28 @@ async function apply(v){
   }
   if(!moving) render();
 }
+const SHOW=["","","rotateX(-90deg)","rotateY(-90deg)","rotateY(90deg)","rotateX(90deg)","rotateY(180deg)"];
+const FACE_ORDER=[1,2,3,4,5,6];
+// qirralar tartibi: old=1, tepa=2, o'ng=3, chap=4, past=5, orqa=6
+const cube=n=>`<span class="cube"><span class="spin"><span class="spin" style="transform:${SHOW[n]||"none"}">${FACE_ORDER.map(die).join("")}</span></span></span>`;
 function tokensHTML(){
   const g=V.g,at={};
   g.players.forEach((p,k)=>{if(p.out)return;const i=anim&&anim.k===k?anim.pos:p.pos;(at[i]=at[i]||[]).push(k)});
-  return Object.entries(at).map(([i,list])=>{const [x,y]=xy(+i);return `<div class="tokens" style="left:${x*12.5}%;top:${y*12.5}%">${list.map(k=>`<span class="tok ${k===g.turn?"now":""}" style="--c:${g.players[k].color}">${g.players[k].piece}</span>`).join("")}</div>`}).join("");
+  return Object.entries(at).map(([i,list])=>{const [x,y]=xy(+i);return `<div class="tokens" style="left:${x*12.5}%;top:${y*12.5}%">${list.map(k=>`<span class="tok ${k===g.turn?"now":""}" style="--c:${g.players[k].color}"><b>${g.players[k].piece}</b><s></s></span>`).join("")}</div>`}).join("");
 }
 function placeTokens(){const t=document.getElementById("toks");if(t)t.innerHTML=tokensHTML()}
 function boardHTML(){
   const g=V.g;
   const cells=CELLS.map((c,i)=>{const [x,y]=xy(i),o=g.own[i],color=o?g.players[o.p].color:"";
-    return `<button class="cell ${o?"owned":""} ${sel===i?"sel":""}" data-act="cell" data-val="${i}" aria-label="${esc(c.name)}" style="left:${x*12.5}%;top:${y*12.5}%;${color?"--c:"+color+";":""}">${c.type==="street"?`<span class="strip" style="--d:${DISTRICTS[c.d][1]}"></span>`:""}<span>${c.icon}</span>${c.price?`<small>${o?rent(g,i):c.price}</small>`:""}</button>`}).join("");
+    return `<button class="cell ${o?"owned":""} ${sel===i?"sel":""}" data-act="cell" data-val="${i}" aria-label="${esc(c.name)}" style="left:${x*12.5}%;top:${y*12.5}%;${color?"--c:"+color+";":""}">${c.type==="street"?`<span class="strip" style="--d:${DISTRICTS[c.d][1]}"></span>`:""}<span>${o&&o.shop!==undefined?SHOPS[o.shop][1]:c.icon}</span>${c.price?`<small>${o?rent(g,i):c.price}</small>`:""}</button>`}).join("");
   const towers=Object.entries(g.own).filter(([,o])=>o.f).map(([i,o])=>{
     const [x,y]=xy(+i),tx=x===0?.72:x===7?6.28:x,ty=y===0?.72:y===7?6.28:y;
     return `<div class="tower" style="left:${(tx+.5)*12.5-3.2}%;top:${(ty+.5)*12.5-3.2}%;--h:${HEIGHT[o.f]}px;--c:${g.players[o.p].color};animation:none"><i class="l"></i><i class="r"></i><i class="f"></i><i class="top"></i></div>`}).join("");
-  return `<div class="stage"><div class="board">${cells}${towers}
-    <div class="center"><button class="dice" id="dice" data-act="roll" aria-label="Toshni tashlash">${die(g.dice[0])}${die(g.dice[1])}</button>
+  const shops=Object.entries(g.own).filter(([,o])=>o.shop!==undefined).map(([i,o])=>{
+    const [x,y]=xy(+i),tx=x===0?1.05:x===7?5.95:x+.25,ty=y===0?1.05:y===7?5.75:y+.2;
+    return `<div class="shop3d" style="left:${(tx+.5)*12.5-3.5}%;top:${(ty+.5)*12.5-5}%;--c:${g.players[o.p].color}"><i></i><b>${SHOPS[o.shop][1]}</b></div>`}).join("");
+  return `<div class="stage"><div class="board"><i class="edge b"></i><i class="edge l"></i><i class="edge r"></i>${cells}${towers}${shops}
+    <div class="center"><button class="dice" id="dice" data-act="roll" aria-label="Toshni tashlash">${cube(g.dice[0])}${cube(g.dice[1])}</button>
     <small><b>${g.round} / ${V.limit}-davra</b></small></div><div id="toks">${tokensHTML()}</div></div></div>`;
 }
 function info(i){
@@ -435,7 +517,25 @@ function info(i){
   const can=o&&o.p===k&&g.turn===k&&o.f<MAXF&&fullSet(g,c.d,k)&&["roll","done"].includes(g.phase);
   return `<h2>${c.icon} ${esc(c.name)} · ${esc(DISTRICTS[c.d][0])}</h2>
   <p class="sub">Narxi ${c.price} · qavat ${buildCost(i)} tanga<br>Ijara: ${FLOOR_RENT.map(m=>base*m).join(" / ")} (0–4 qavat)<br>${o?"Egasi: "+esc(label(g.players[o.p]))+", "+o.f+" qavat":"Egasi yo'q"}</p>
-  ${can?btn("build",`Qavat qurish (${buildCost(i)})`,"primary",i,g.players[k].money<buildCost(i)?"disabled":""):""}${close}`;
+  ${can?btn("build",`Qavat qurish (${buildCost(i)})`,"primary",i,g.players[k].money<buildCost(i)?"disabled":""):""}${o?manage(i):""}${close}`;
+}
+function manage(i){
+  const g=V.g,k=V.i,o=g.own[i],x=o.shop!==undefined?SHOPS[o.shop]:null;
+  const shopText=x?`<p class="sub">${x[1]} ${x[0]}: tushum ${x[3]}–${x[4]}, xarajat ${x[5]} (har aylanishda)</p>`:"";
+  if(o.p!==k||g.turn!==k||g.trade||!["roll","buy","build","done"].includes(g.phase)) return shopText;
+  const money=g.players[k].money;
+  return shopText+(x?btn("sell",`Do'konni sotish (+${x[2]/2})`,"ghost",i+":shop")
+    :`<span class="label">Do'kon ochish (har aylanishda foyda keltiradi)</span><div class="two">${SHOPS.map((y,n)=>btn("shop",`${y[1]} ${y[0]}<br><small>${y[2]} tanga · foyda ~${Math.round((y[3]+y[4])/2-y[5])}</small>`,"",i+":"+n,money<y[2]?"disabled":"")).join("")}</div>`)
+    +(o.f?btn("sell",`Bitta qavatni sotish (+${Math.round(buildCost(i)/2)})`,"ghost",i+":floor"):"")
+    +(!o.f&&!x?btn("sell",`Ko'chani sotish (+${Math.round(CELLS[i].price/2)})`,"ghost",i+":street"):"");
+}
+function business(){
+  const g=V.g,k=V.i,p=g.players[k],mine=Object.keys(g.own).map(Number).filter(i=>g.own[i].p===k);
+  const can=g.turn===k&&!g.trade&&["roll","buy","build","done"].includes(g.phase);
+  return `<h2>💼 Biznesim</h2><p class="sub">Naqd: ${p.money} · Kredit: ${p.debt||0} · Jami boylik: ${worth(g,k)}</p>
+  ${mine.length?`<div class="picks">${mine.map(i=>{const o=g.own[i];return btn("cell",`${CELLS[i].icon} ${esc(CELLS[i].name)}${o.shop!==undefined?" "+SHOPS[o.shop][1]:""}${o.f?" · "+o.f+" qavat":""}`,"",i)}).join("")}</div><p class="sub">Ko'chani bosing: do'kon ochish yoki sotish.</p>`:`<p class="sub">Hali mulkingiz yo'q.</p>`}
+  ${can?`<div class="two">${btn("loan",`Kredit olish +${LOAN}`,"",  "",(p.debt||0)+LOAN>MAXDEBT?"disabled":"")}${btn("repay",`Qaytarish −${LOAN}`,"","",!p.debt||p.money<LOAN?"disabled":"")}</div><p class="sub">Foiz: har aylanishda qarzning 10%.</p>`:`<p class="sub">Kredit va sotish faqat o'z navbatingizda.</p>`}
+  ${btn("bizclose","Yopish","ghost")}`;
 }
 function tradeForm(){
   const g=V.g,k=V.i,d=draft;
@@ -451,6 +551,7 @@ function tradeForm(){
 function panel(){
   const g=V.g,k=V.i,p=g.players[g.turn],mine=g.turn===k,you=g.players[k];
   if(sel!==null) return info(sel);
+  if(biz&&k>=0&&!you.out) return business();
   if(draft&&mine&&!g.trade&&["roll","done"].includes(g.phase)) return tradeForm();
   const t=g.trade;
   if(t){
@@ -496,14 +597,15 @@ lobby(){
 },
 game(){
   const g=V.g;
-  const players=`<div class="players">${g.players.map((p,k)=>`<div class="pl ${k===g.turn?"now":""} ${p.out?"out":""}" style="--c:${p.color}"><span>${p.piece} ${esc(p.name)}${k===V.i?" (siz)":""}${p.jail?" 🔒":""}</span><b>${p.money}</b></div>`).join("")}</div>`;
+  const players=`<div class="players">${g.players.map((p,k)=>`<div class="pl ${k===g.turn?"now":""} ${p.out?"out":""}" style="--c:${p.color}"><span>${p.piece} ${esc(p.name)}${k===V.i?" (siz)":""}${p.jail?" 🔒":""}</span><b>${p.money}</b>${p.debt?`<span>qarz ${p.debt}</span>`:""}</div>`).join("")}</div>`;
   const tail=`${V.host&&g.phase!=="over"?btn("force","Kutmasdan davom etish","ghost"):""}${V.host?btn("lobby","O'yinni tugatib, xonaga qaytish","ghost"):""}${btn("leave","Xonadan chiqish","ghost")}`;
   if(g.phase==="over"){
     const table=g.players.map((p,k)=>[p,p.out?0:worth(g,k)]).sort((a,b)=>b[1]-a[1]);
     return `<h1>🏆 ${esc(label(g.players[g.winner]))} g'olib!</h1>${boardHTML()}<div class="box"><span class="label">Jami boylik</span><table>${table.map(([p,w])=>`<tr><td>${esc(label(p))}</td><td>${w}</td></tr>`).join("")}</table></div>${V.host?btn("start","Yana o'ynash"):""}${tail}`;
   }
   return `${players}${boardHTML()}<div class="box panel" aria-live="polite">${V.i<0?`<h2>O'yin ketyapti</h2><p class="sub">Keyingi o'yindan qo'shilasiz.</p>`:moving?`<h2>${esc(label(g.players[anim.k]))} yurmoqda...</h2>`:panel()}</div>
-  <div class="box log">${g.log.length?g.log.map(t=>`<div>${esc(t)}</div>`).join(""):"Voqealar shu yerda ko'rinadi."}</div>${tail}`;
+  ${V.i>=0&&!g.players[V.i].out?btn("biz","💼 Biznesim: do'kon, sotish, kredit","ghost"):""}
+  <div class="box log" style="margin-top:10px">${g.log.length?g.log.map(t=>`<div>${esc(t)}</div>`).join(""):"Voqealar shu yerda ko'rinadi."}</div>${tail}`;
 }
 };
 function render(){
@@ -526,6 +628,8 @@ app.addEventListener("click",async e=>{
   if(a==="leave"){store(sessionStorage,RKEY,null);store(sessionStorage,HKEY,null);note="";return leave()}
   if(a==="copy"){const url=location.origin+location.pathname+"?xona="+V.code;try{await navigator.clipboard.writeText(url);b.textContent="Nusxalandi ✓"}catch(x){b.textContent=url}return}
   if(moving) return;
+  if(a==="biz"){biz=true;sel=null;return render()}
+  if(a==="bizclose"){biz=false;return render()}
   if(a==="cell"){sel=+val;return render()}
   if(a==="close"){sel=null;return render()}
   if(a==="topen"){draft={to:V.g.players.findIndex((p,j)=>j!==V.i&&!p.out),give:[],get:[],giveMoney:0,getMoney:0};return render()}
